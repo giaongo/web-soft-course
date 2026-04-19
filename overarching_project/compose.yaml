@@ -1,0 +1,46 @@
+services:
+  hello-world:
+    image: hello-world
+  client: 
+    build: client
+    restart: unless-stopped
+    env_file:
+      - project.env
+    volumes:
+      - ./client/src:/app/src
+    ports:
+      - 5173:5173
+  server:
+    build: server
+    restart: unless-stopped
+    volumes:
+      - ./server:/app
+    ports:
+      - 8000:8000
+    env_file:
+      - project.env
+    depends_on:
+      - project_database
+  e2e-tests:
+    entrypoint: "/bin/true"
+    build: e2e-tests
+    network_mode: host
+    depends_on:
+      - client
+    volumes:
+      - ./e2e-tests/tests:/app/tests
+  project_database:
+    container_name: project_postgresql_database
+    image: postgres:17.5
+    restart: unless-stopped
+    env_file:
+      - project.env
+  database-migrations:
+    image: flyway/flyway:11.10
+    env_file:
+      - project.env
+    depends_on:
+      - project_database
+    volumes: 
+      - ./database-migrations:/flyway/db/migration
+    command: -connectRetries=60 -baselineOnMigrate=true migrate

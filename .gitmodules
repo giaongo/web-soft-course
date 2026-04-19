@@ -1,0 +1,3 @@
+[submodule "walking-skeleton"]
+	path = walking-skeleton
+	url = https://github.com/giaongo/web_soft_walking_skeleton

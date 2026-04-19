@@ -1,0 +1,15 @@
+./client/node_modules
+./server/node_modules
+./server/.env
+.DS_Store
+.env
+*.log
+dist/
+build/
+coverage/
+.idea/
+.vscode/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
